@@ -5,7 +5,7 @@ exports.getTeacherList = async () => {
   try {
     const pool = await poolPromise;
     const result = await pool.request()
-      .query('SELECT jsdm, jsxm, dwmc FROM JW_JSXX WHERE zt = "在职" ORDER BY jsxm');
+      .query("SELECT jsdm, jsxm, dwmc FROM JW_JSXX WHERE zt = '在职' ORDER BY jsxm");
     return result.recordset;
   } catch (err) {
     throw err;
@@ -61,7 +61,7 @@ exports.teacherLogin = async (jsdm, password) => {
     const pool = await poolPromise;
     const result = await pool.request()
       .input('jsdm', sql.NVarChar, jsdm)
-      .query('SELECT * FROM JW_JSZH WHERE jsdm = @jsdm AND zt = "正常"');
+      .query("SELECT * FROM JW_JSZH WHERE jsdm = @jsdm AND zt = '正常'");
     
     if (result.recordset.length === 0) {
       return null;

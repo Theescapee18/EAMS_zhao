@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome/css/font-awesome.css">
+    <script src="js/jquery-3.1.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/sweetalert.min.js"></script>
+    <title>教师列表 - 教务管理系统</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: bold;
+        }
+
+        .navbar-nav > li > a {
+            color: #fff !important;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 0;
+            margin: 0 0 30px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        .page-header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .teacher-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .teacher-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            margin: 0 auto 15px;
+        }
+
+        .teacher-card h3 {
+            color: #333;
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+
+        .teacher-card .teacher-code {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .teacher-card .teacher-dept {
+            color: #667eea;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .teacher-card .btn-view {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 20px;
+            transition: opacity 0.3s;
+        }
+
+        .teacher-card .btn-view:hover {
+            opacity: 0.9;
+            color: white;
+        }
+
+        .search-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .search-box input {
+            border-radius: 20px;
+            border: 2px solid #e0e0e0;
+            padding: 10px 20px;
+        }
+
+        .search-box input:focus {
+            border-color: #667eea;
+            box-shadow: none;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="nav.html">
+                    <i class="fa fa-graduation-cap"></i> 教务管理系统
+                </a>
+            </div>
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="course_list.html"><i class="fa fa-book"></i> 课程列表</a></li>
+                    <li class="active"><a href="teacher_list.html"><i class="fa fa-users"></i> 教师列表</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="fa fa-users"></i> 教师列表</h1>
+            <p>了解教师信息、研究方向、办公时间和联系方式</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="search-box">
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3">
+                    <input type="text" class="form-control" id="searchInput" placeholder="搜索教师姓名...">
+                </div>
+            </div>
+        </div>
+
+        <div id="teacherList">
+            <div class="text-center" style="padding: 40px;">
+                <i class="fa fa-spinner fa-spin fa-2x" style="color: #667eea;"></i>
+                <p style="margin-top: 15px; color: #999;">正在加载教师列表...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allTeachers = [];
+
+        $(document).ready(function() {
+            loadTeacherList();
+
+            $('#searchInput').on('input', function() {
+                const keyword = $(this).val().toLowerCase();
+                filterTeachers(keyword);
+            });
+        });
+
+        function loadTeacherList() {
+            $.ajax({
+                url: 'api/teacher/list',
+                method: 'GET',
+                success: function(data) {
+                    if (data.code === 0) {
+                        allTeachers = data.data;
+                        displayTeachers(allTeachers);
+                    } else {
+                        $('#teacherList').html('<div class="empty-state"><i class="fa fa-exclamation-circle"></i><p>加载失败：' + data.message + '</p></div>');
+                    }
+                },
+                error: function() {
+                    $('#teacherList').html('<div class="empty-state"><i class="fa fa-exclamation-circle"></i><p>加载教师列表失败，请刷新重试</p></div>');
+                }
+            });
+        }
+
+        function displayTeachers(teachers) {
+            if (teachers.length === 0) {
+                $('#teacherList').html('<div class="empty-state"><i class="fa fa-inbox"></i><p>暂无教师信息</p></div>');
+                return;
+            }
+
+            let html = '<div class="row">';
+            teachers.forEach(function(teacher) {
+                html += `
+                    <div class="col-md-3 col-sm-4 col-xs-6">
+                        <div class="teacher-card" onclick="viewTeacher('${teacher.jsdm}')">
+                            <div class="teacher-avatar">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <h3>${teacher.jsxm}</h3>
+                            <div class="teacher-code">
+                                <i class="fa fa-id-card"></i> ${teacher.jsdm}
+                            </div>
+                            <div class="teacher-dept">
+                                <i class="fa fa-building"></i> ${teacher.dwmc || '未知单位'}
+                            </div>
+                            <button class="btn btn-view">
+                                <i class="fa fa-eye"></i> 查看详情
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            $('#teacherList').html(html);
+        }
+
+        function filterTeachers(keyword) {
+            const filtered = allTeachers.filter(function(teacher) {
+                return teacher.jsxm.toLowerCase().includes(keyword) || 
+                       teacher.jsdm.toLowerCase().includes(keyword) ||
+                       (teacher.dwmc && teacher.dwmc.toLowerCase().includes(keyword));
+            });
+            displayTeachers(filtered);
+        }
+
+        function viewTeacher(jsdm) {
+            window.location.href = 'teacher_detail.html?jsdm=' + jsdm;
+        }
+    </script>
+</body>
+</html>

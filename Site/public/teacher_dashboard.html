@@ -17,8 +17,8 @@
         }
 
         .navbar {
-            background-color: #5bc0de;
-            border-color: #46b8da;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
         }
 
         .navbar-brand {
@@ -71,9 +71,13 @@
         }
 
         .info-card h3 {
-            color: #5bc0de;
+            color: #667eea;
             margin-bottom: 15px;
             font-size: 18px;
+        }
+
+        .info-card h3 i {
+            margin-right: 8px;
         }
 
         .info-card .info-item {
@@ -105,8 +109,12 @@
         }
 
         .quick-actions h3 {
-            color: #5bc0de;
+            color: #667eea;
             margin-bottom: 20px;
+        }
+
+        .quick-actions h3 i {
+            margin-right: 8px;
         }
 
         .action-btn {
@@ -115,22 +123,58 @@
             padding: 15px;
             margin-bottom: 10px;
             background-color: #f8f9fa;
-            border: 2px solid #5bc0de;
+            border: 2px solid #667eea;
             border-radius: 5px;
-            color: #5bc0de;
+            color: #667eea;
             font-weight: bold;
             text-align: center;
             transition: all 0.3s ease;
         }
 
         .action-btn:hover {
-            background-color: #5bc0de;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             text-decoration: none;
+            border-color: transparent;
         }
 
         .action-btn i {
             margin-right: 10px;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .action-btn.primary:hover {
+            opacity: 0.9;
+        }
+
+        .schedule-preview {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .schedule-item {
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .schedule-item .date {
+            font-size: 12px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .schedule-item .content {
+            font-size: 14px;
+            color: #555;
+            margin-top: 3px;
         }
     </style>
 </head>
@@ -144,12 +188,18 @@
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <a class="navbar-brand" href="#">
+                <a class="navbar-brand" href="teacher_dashboard.html">
                     <i class="fa fa-graduation-cap"></i> 教务管理系统
                 </a>
             </div>
 
             <div class="navbar-collapse collapse" id="navbar">
+                <ul class="nav navbar-nav">
+                    <li><a href="teacher_edit.html"><i class="fa fa-edit"></i> 信息编辑</a></li>
+                    <li><a href="teacher_schedule.html"><i class="fa fa-calendar"></i> 日程管理</a></li>
+                    <li><a href="course_list.html" target="_blank"><i class="fa fa-book"></i> 课程列表</a></li>
+                    <li><a href="teacher_list.html" target="_blank"><i class="fa fa-users"></i> 教师列表</a></li>
+                </ul>
                 <ul class="nav navbar-nav navbar-right">
                     <li><a href="#" id="welcomeMsg"><i class="fa fa-user"></i> 欢迎</a></li>
                     <li><a href="#" onclick="logout()"><i class="fa fa-sign-out"></i> 退出登录</a></li>
@@ -168,7 +218,7 @@
         <div class="row">
             <div class="col-md-8">
                 <div class="info-card">
-                    <h3><i class="fa fa-info-circle"></i> 教师信息</h3>
+                    <h3><i class="fa fa-info-circle"></i> 教师信息概览</h3>
                     <div class="info-item">
                         <span class="info-label">教师代码</span>
                         <span class="info-value" id="infoCode"></span>
@@ -188,6 +238,13 @@
                 </div>
 
                 <div class="info-card">
+                    <h3><i class="fa fa-calendar-check-o"></i> 近期日程</h3>
+                    <div id="schedulePreview" class="schedule-preview">
+                        <p class="text-muted">加载中...</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
                     <h3><i class="fa fa-book"></i> 我的课程</h3>
                     <div id="courseList">
                         <p class="text-muted">加载中...</p>
@@ -198,20 +255,20 @@
             <div class="col-md-4">
                 <div class="quick-actions">
                     <h3><i class="fa fa-bolt"></i> 快捷操作</h3>
-                    <a href="#" class="action-btn">
-                        <i class="fa fa-list"></i> 查看课表
+                    <a href="teacher_edit.html" class="action-btn primary">
+                        <i class="fa fa-edit"></i> 编辑个人信息
                     </a>
-                    <a href="#" class="action-btn">
-                        <i class="fa fa-users"></i> 查看选课学生
+                    <a href="teacher_edit.html#course" class="action-btn">
+                        <i class="fa fa-book"></i> 编辑课程介绍
                     </a>
-                    <a href="#" class="action-btn">
-                        <i class="fa fa-edit"></i> 成绩管理
+                    <a href="teacher_schedule.html" class="action-btn">
+                        <i class="fa fa-calendar"></i> 管理日程安排
                     </a>
-                    <a href="#" class="action-btn">
-                        <i class="fa fa-calendar-check-o"></i> 考勤管理
+                    <a href="course_list.html" target="_blank" class="action-btn">
+                        <i class="fa fa-eye"></i> 查看课程列表
                     </a>
-                    <a href="#" class="action-btn">
-                        <i class="fa fa-cog"></i> 个人设置
+                    <a href="teacher_list.html" target="_blank" class="action-btn">
+                        <i class="fa fa-users"></i> 查看教师列表
                     </a>
                 </div>
             </div>
@@ -223,15 +280,24 @@
             checkLogin();
             loadTeacherInfo();
             loadCourses();
+            loadRecentSchedule();
         });
 
         function checkLogin() {
             const token = sessionStorage.getItem('teacherToken');
             if (!token) {
-                swal('提示', '请先登录', 'warning', function() {
+                swal({
+                    title: '提示',
+                    text: '请先登录',
+                    type: 'warning'
+                }).then(function() {
                     window.location.href = 'teacher_login.html';
                 });
             }
+        }
+
+        function getToken() {
+            return sessionStorage.getItem('teacherToken');
         }
 
         function loadTeacherInfo() {
@@ -256,28 +322,54 @@
             $('#loginTime').text(now.toLocaleTimeString('zh-CN'));
         }
 
-        function loadCourses() {
-            const token = sessionStorage.getItem('teacherToken');
-            const teacherCode = sessionStorage.getItem('teacherCode');
+        function loadRecentSchedule() {
+            const startDate = new Date().toISOString().split('T')[0];
+            const endDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
 
             $.ajax({
-                url: 'api/kb',
+                url: `api/teacher/schedule?startDate=${startDate}&endDate=${endDate}`,
                 method: 'GET',
-                headers: {
-                    'Authorization': `Bearer ${token}`
-                },
-                data: {
-                    xm: teacherCode,
-                    limit: 100
-                },
+                headers: { 'Authorization': 'Bearer ' + getToken() },
                 success: function(data) {
-                    if (data.rows && data.rows.length > 0) {
+                    if (data.code === 0 && data.data.length > 0) {
                         let html = '';
-                        data.rows.forEach(function(course) {
+                        data.data.slice(0, 5).forEach(function(item) {
+                            html += `
+                                <div class="schedule-item">
+                                    <div class="date">${formatDate(item.rq)} ${item.sj || ''}</div>
+                                    <div class="content">${item.nr}</div>
+                                </div>
+                            `;
+                        });
+                        $('#schedulePreview').html(html);
+                    } else {
+                        $('#schedulePreview').html('<p class="text-muted">暂无近期日程</p>');
+                    }
+                },
+                error: function() {
+                    $('#schedulePreview').html('<p class="text-muted">加载失败</p>');
+                }
+            });
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return `${date.getMonth() + 1}/${date.getDate()}`;
+        }
+
+        function loadCourses() {
+            $.ajax({
+                url: 'api/teacher/my/courses',
+                method: 'GET',
+                headers: { 'Authorization': 'Bearer ' + getToken() },
+                success: function(data) {
+                    if (data.code === 0 && data.data.length > 0) {
+                        let html = '';
+                        data.data.forEach(function(course) {
                             html += `
                                 <div class="info-item">
                                     <span class="info-label">${course.kcmc}</span>
-                                    <span class="info-value">${course.sjdd}</span>
+                                    <span class="info-value">${course.kcdm}</span>
                                 </div>
                             `;
                         });
@@ -298,13 +390,15 @@
                 text: '确定要退出登录吗？',
                 type: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#5bc0de',
+                confirmButtonColor: '#667eea',
                 cancelButtonColor: '#d33',
                 confirmButtonText: '确定',
                 cancelButtonText: '取消'
-            }, function() {
-                sessionStorage.clear();
-                window.location.href = 'teacher_login.html';
+            }).then(function(isConfirm) {
+                if (isConfirm) {
+                    sessionStorage.clear();
+                    window.location.href = 'teacher_login.html';
+                }
             });
         }
     </script>

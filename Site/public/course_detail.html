@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome/css/font-awesome.css">
+    <script src="js/jquery-3.1.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/sweetalert.min.js"></script>
+    <title>课程介绍 - 教务管理系统</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .navbar {
+            background-color: #5bc0de;
+            border-color: #46b8da;
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: bold;
+        }
+
+        .navbar-nav > li > a {
+            color: #fff !important;
+        }
+
+        .course-header {
+            background-color: #5bc0de;
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+
+        .course-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 32px;
+        }
+
+        .course-header p {
+            margin: 5px 0;
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .info-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .info-card h3 {
+            color: #5bc0de;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .info-card h3 i {
+            margin-right: 10px;
+        }
+
+        .info-content {
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .teacher-info {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .teacher-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #5bc0de;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .teacher-details h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+
+        .teacher-details p {
+            margin: 0;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #5bc0de;
+            color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.1);
+            background-color: #31b0d5;
+        }
+
+        .resource-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+
+        .resource-item i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .resource-item a {
+            color: #5bc0de;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .resource-item a:hover {
+            text-decoration: underline;
+        }
+
+        .file-ppt { color: #d04423; }
+        .file-word { color: #2b579a; }
+        .file-pdf { color: #d73a32; }
+        .file-excel { color: #217346; }
+        .file-link { color: #5bc0de; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="nav.html">
+                    <i class="fa fa-graduation-cap"></i> 教务管理系统
+                </a>
+            </div>
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="course_list.html"><i class="fa fa-book"></i> 课程列表</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="course-header">
+        <div class="container">
+            <h1 id="courseName"><i class="fa fa-book"></i> 课程名称</h1>
+            <p><i class="fa fa-code"></i> 课程代码：<span id="courseCode"></span></p>
+            <p><i class="fa fa-calendar"></i> <span id="courseTerm"></span></p>
+            <p><i class="fa fa-clock-o"></i> 更新时间：<span id="updateTime"></span></p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="info-card">
+                    <h3><i class="fa fa-info-circle"></i> 课程简介</h3>
+                    <div class="info-content" id="courseIntro">
+                        加载中...
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fa fa-list-ol"></i> 章节安排</h3>
+                    <div class="info-content" id="chapterArrange">
+                        加载中...
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fa fa-tasks"></i> 作业要求</h3>
+                    <div class="info-content" id="homeworkReq">
+                        加载中...
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fa fa-trophy"></i> 优秀作业展示</h3>
+                    <div class="info-content" id="excellentWork">
+                        加载中...
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h3><i class="fa fa-user"></i> 授课教师</h3>
+                    <div id="teacherList">
+                        <div class="teacher-info">
+                            <div class="teacher-avatar">
+                                <i class="fa fa-user"></i>
+                            </div>
+                            <div class="teacher-details">
+                                <h4 class="teacher-name">加载中...</h4>
+                                <p class="teacher-dept">加载中...</p>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-default btn-block view-teacher-btn" style="margin-top: 15px; color: #5bc0de; border-color: #5bc0de;">
+                            <i class="fa fa-eye"></i> 查看教师详情
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fa fa-clipboard"></i> 预习要求</h3>
+                    <div class="info-content" id="previewReq">
+                        加载中...
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fa fa-folder-open"></i> 课程学习资源</h3>
+                    <div class="info-content" id="courseResources">
+                        加载中...
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fa fa-heart"></i> 心理健康支持</h3>
+                    <div class="info-content" id="mentalHealth">
+                        加载中...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="back-btn" onclick="history.back()">
+        <i class="fa fa-arrow-left"></i>
+    </button>
+
+    <script>
+        $(document).ready(function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const kcdm = urlParams.get('kcdm');
+            const xn = urlParams.get('xn');
+            const xq = urlParams.get('xq');
+            
+            if (!kcdm) {
+                swal('错误', '缺少课程代码参数', 'error');
+                return;
+            }
+            
+            loadCourseDetail(kcdm, xn, xq);
+        });
+
+        function loadCourseDetail(kcdm, xn, xq) {
+            let url = 'api/course/detail/' + kcdm;
+            let params = [];
+            if (xn) params.push('xn=' + xn);
+            if (xq) params.push('xq=' + xq);
+            if (params.length > 0) url += '?' + params.join('&');
+            
+            $.ajax({
+                url: url,
+                method: 'GET',
+                success: function(data) {
+                    if (data.code === 0) {
+                        displayCourse(data.data, xn, xq);
+                    } else {
+                        swal('错误', data.message, 'error');
+                    }
+                },
+                error: function() {
+                    swal('错误', '加载课程信息失败', 'error');
+                }
+            });
+        }
+
+        function displayCourse(course, xn, xq) {
+            $('#courseName').html('<i class="fa fa-book"></i> ' + course.kcmc);
+            $('#courseCode').text(course.kcdm);
+            $('#courseTerm').text(formatTerm(course.xn, course.xq));
+            $('#updateTime').text(new Date(course.gxsj).toLocaleString('zh-CN'));
+
+            displayTeachers(course.jsdm, course.jsxm, course.dwmc);
+
+            $('#courseIntro').html(formatContent(course.kcjj));
+            $('#chapterArrange').html(formatContent(course.zjap));
+            $('#previewReq').html(formatContent(course.xxyq));
+            $('#homeworkReq').html(formatContent(course.zyyq));
+            $('#excellentWork').html(formatResources(course.yxzy));
+            $('#courseResources').html(formatResources(course.kczy));
+            $('#mentalHealth').html(formatContent(course.xlzc));
+        }
+
+        function displayTeachers(jsdmStr, jsxmStr, dwmc) {
+            var teacherCodes = jsdmStr ? jsdmStr.split(',').map(function(d) { return d.trim(); }) : [];
+            var teacherNames = jsxmStr ? jsxmStr.split(',').map(function(n) { return n.trim(); }) : [];
+            var html = '';
+
+            if (teacherCodes.length === 0 && teacherNames.length === 0) {
+                html = '<div class="teacher-info">' +
+                    '<div class="teacher-avatar"><i class="fa fa-user"></i></div>' +
+                    '<div class="teacher-details"><h4>暂无教师信息</h4><p></p></div>' +
+                    '</div>';
+                $('#teacherList').html(html);
+                return;
+            }
+
+            var count = Math.max(teacherCodes.length, teacherNames.length);
+            for (var i = 0; i < count; i++) {
+                var code = teacherCodes[i] || '';
+                var name = teacherNames[i] || '未知教师';
+                var dept = dwmc || '';
+
+                html += '<div class="teacher-info" style="margin-bottom: 15px;">' +
+                    '<div class="teacher-avatar"><i class="fa fa-user"></i></div>' +
+                    '<div class="teacher-details">' +
+                    '<h4 class="teacher-name">' + name + '</h4>' +
+                    '<p class="teacher-dept">' + (i === 0 ? dept : '') + '</p>' +
+                    '</div>' +
+                    '</div>';
+
+                if (code) {
+                    html += '<a href="teacher_detail.html?jsdm=' + code + '" class="btn btn-default btn-block" style="margin-bottom: 15px; color: #5bc0de; border-color: #5bc0de;">' +
+                        '<i class="fa fa-eye"></i> 查看 ' + name + ' 详情' +
+                        '</a>';
+                }
+            }
+
+            $('#teacherList').html(html);
+        }
+
+        function formatTerm(xn, xq) {
+            let term = xn || '未设置学年';
+            if (xq) {
+                term += ' ' + (xq === '1' ? '第一学期' : '第二学期');
+            }
+            return term;
+        }
+
+        function formatContent(content) {
+            if (!content || content === '暂无') {
+                return '<p class="text-muted">暂无内容</p>';
+            }
+            return content.replace(/\n/g, '<br>');
+        }
+
+        function formatResources(content) {
+            if (!content || content === '暂无' || content === '暂无资源') {
+                return '<p class="text-muted">暂无内容</p>';
+            }
+            
+            var lines = content.split(/\n/);
+            var html = '';
+            
+            lines.forEach(function(line) {
+                line = line.trim();
+                if (!line) return;
+                
+                var fileType = getFileType(line);
+                var iconClass = getFileIcon(fileType);
+                
+                html += '<div class="resource-item">';
+                html += '<i class="fa ' + iconClass + ' ' + fileType + '"></i>';
+                html += '<a href="' + line + '" target="_blank">' + line + '</a>';
+                html += '</div>';
+            });
+            
+            return html || '<p class="text-muted">暂无内容</p>';
+        }
+
+        function getFileType(url) {
+            if (!url) return 'link';
+            url = url.toLowerCase();
+            if (url.includes('.ppt') || url.includes('.pptx')) return 'file-ppt';
+            if (url.includes('.doc') || url.includes('.docx')) return 'file-word';
+            if (url.includes('.pdf')) return 'file-pdf';
+            if (url.includes('.xls') || url.includes('.xlsx')) return 'file-excel';
+            return 'file-link';
+        }
+
+        function getFileIcon(type) {
+            switch(type) {
+                case 'file-ppt': return 'fa-file-powerpoint-o';
+                case 'file-word': return 'fa-file-word-o';
+                case 'file-pdf': return 'fa-file-pdf-o';
+                case 'file-excel': return 'fa-file-excel-o';
+                default: return 'fa-link';
+            }
+        }
+    </script>
+</body>
+</html>

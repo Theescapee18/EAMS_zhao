@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome/css/font-awesome.css">
+    <script src="js/jquery-3.1.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/sweetalert.min.js"></script>
+    <title>教师信息编辑 - 教务管理系统</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .navbar {
+            background-color: #5bc0de;
+            border-color: #46b8da;
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: bold;
+        }
+
+        .navbar-nav > li > a {
+            color: #fff !important;
+        }
+
+        .page-header {
+            background-color: #5bc0de;
+            color: white;
+            padding: 30px 0;
+            margin: 0 0 30px 0;
+        }
+
+        .page-header h2 {
+            margin: 0;
+        }
+
+        .edit-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .edit-card h3 {
+            color: #5bc0de;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .edit-card h3 i {
+            margin-right: 10px;
+        }
+
+        .form-group label {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .form-control:focus {
+            border-color: #5bc0de;
+            box-shadow: 0 0 5px rgba(91, 192, 222, 0.3);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-save {
+            background-color: #5bc0de;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .btn-save:hover {
+            background-color: #31b0d5;
+            color: white;
+        }
+
+        .nav-tabs {
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .nav-tabs > li > a {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .nav-tabs > li.active > a,
+        .nav-tabs > li.active > a:hover,
+        .nav-tabs > li.active > a:focus {
+            color: #5bc0de;
+            border-bottom-color: #5bc0de;
+        }
+
+        .help-block {
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="teacher_dashboard.html">
+                    <i class="fa fa-graduation-cap"></i> 教务管理系统
+                </a>
+            </div>
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="teacher_dashboard.html"><i class="fa fa-home"></i> 工作台</a></li>
+                    <li><a href="#" onclick="logout()"><i class="fa fa-sign-out"></i> 退出</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h2><i class="fa fa-edit"></i> 信息编辑</h2>
+        </div>
+    </div>
+
+    <div class="container">
+        <ul class="nav nav-tabs">
+            <li class="active"><a href="#info" data-toggle="tab"><i class="fa fa-user"></i> 个人信息</a></li>
+            <li><a href="#course" data-toggle="tab"><i class="fa fa-book"></i> 课程介绍</a></li>
+            <li><a href="teacher_schedule.html"><i class="fa fa-calendar"></i> 日程管理</a></li>
+        </ul>
+
+        <div class="tab-content">
+            <div class="tab-pane active" id="info">
+                <div class="edit-card">
+                    <h3><i class="fa fa-user-circle"></i> 编辑个人信息</h3>
+                    <form id="infoForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>研究方向</label>
+                                    <textarea class="form-control" id="yjfx" rows="4" placeholder="请输入您的研究方向..."></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>授课课程</label>
+                                    <textarea class="form-control" id="skkc" rows="4" placeholder="请输入您教授的课程，用逗号分隔..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>办公时间</label>
+                                    <input type="text" class="form-control" id="bgsj" placeholder="例如：周一至周五 9:00-17:00">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>办公地点</label>
+                                    <input type="text" class="form-control" id="bgdd" placeholder="例如：教学楼A301">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>联系电话</label>
+                                    <input type="text" class="form-control" id="lxdh" placeholder="请输入联系电话">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>电子邮箱</label>
+                                    <input type="email" class="form-control" id="email" placeholder="请输入电子邮箱">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>个人简介</label>
+                            <textarea class="form-control" id="grjj" rows="6" placeholder="请输入个人简介..."></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-save">
+                                <i class="fa fa-save"></i> 保存个人信息
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="tab-pane" id="course">
+                <div class="edit-card">
+                    <h3><i class="fa fa-book"></i> 编辑课程介绍</h3>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>选择学年</label>
+                                <select class="form-control" id="courseXn">
+                                    <option value="">选择学年</option>
+                                    <option value="2024-2025">2024-2025学年</option>
+                                    <option value="2025-2026">2025-2026学年</option>
+                                    <option value="2026-2027">2026-2027学年</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label>选择学期</label>
+                                <select class="form-control" id="courseXq">
+                                    <option value="">选择学期</option>
+                                    <option value="1">第一学期</option>
+                                    <option value="2">第二学期</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label>选择课程</label>
+                                <select class="form-control" id="courseSelect">
+                                    <option value="">请先选择学年和学期</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>&nbsp;</label>
+                                <button type="button" class="btn btn-save btn-block" onclick="loadCourseDetail()">
+                                    <i class="fa fa-search"></i> 加载
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <form id="courseForm" style="display: none;">
+                        <div class="form-group">
+                            <label>课程简介</label>
+                            <textarea class="form-control" id="kcjj" rows="4" placeholder="请输入课程简介..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>章节安排</label>
+                            <textarea class="form-control" id="zjap" rows="4" placeholder="请输入章节安排..."></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>预习要求</label>
+                                    <textarea class="form-control" id="xxyq" rows="3" placeholder="请输入预习要求..."></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>作业要求</label>
+                                    <textarea class="form-control" id="zyyq" rows="3" placeholder="请输入作业要求..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>优秀作业展示</label>
+                            <textarea class="form-control" id="yxzy" rows="4" placeholder="请输入优秀作业链接，每行一个链接，支持PPT、Word、PDF、Excel等文件链接"></textarea>
+                            <span class="help-block">支持格式：每行一个链接，可为百度网盘链接、Google Drive链接、文件分享链接等</span>
+                        </div>
+                        <div class="form-group">
+                            <label>课程学习资源</label>
+                            <textarea class="form-control" id="kczy" rows="3" placeholder="请输入课程学习资源链接，每行一个..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>心理健康支持</label>
+                            <textarea class="form-control" id="xlzc" rows="3" placeholder="请输入心理健康支持内容..."></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-save">
+                                <i class="fa fa-save"></i> 保存课程信息
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            checkLogin();
+            loadMyInfo();
+
+            $('#infoForm').on('submit', function(e) {
+                e.preventDefault();
+                saveMyInfo();
+            });
+
+            $('#courseForm').on('submit', function(e) {
+                e.preventDefault();
+                saveCourseInfo();
+            });
+
+            $('#courseXn, #courseXq').on('change', function() {
+                const xn = $('#courseXn').val();
+                const xq = $('#courseXq').val();
+                if (xn && xq) {
+                    loadMyCourses(xn, xq);
+                }
+            });
+        });
+
+        function checkLogin() {
+            const token = sessionStorage.getItem('teacherToken');
+            if (!token) {
+                window.location.href = 'teacher_login.html';
+            }
+        }
+
+        function getToken() {
+            return sessionStorage.getItem('teacherToken');
+        }
+
+        function loadMyInfo() {
+            $.ajax({
+                url: 'api/teacher/my/info',
+                method: 'GET',
+                headers: { 'Authorization': 'Bearer ' + getToken() },
+                success: function(data) {
+                    if (data.code === 0) {
+                        fillInfoForm(data.data);
+                    }
+                },
+                error: function() {
+                    swal('错误', '加载个人信息失败', 'error');
+                }
+            });
+        }
+
+        function fillInfoForm(info) {
+            $('#yjfx').val(info.yjfx || '');
+            $('#skkc').val(info.skkc || '');
+            $('#bgsj').val(info.bgsj || '');
+            $('#bgdd').val(info.bgdd || '');
+            $('#lxdh').val(info.lxdh || '');
+            $('#email').val(info.email || '');
+            $('#grjj').val(info.grjj || '');
+        }
+
+        function loadMyCourses(xn, xq) {
+            $.ajax({
+                url: 'api/teacher/my/courses',
+                method: 'GET',
+                headers: { 'Authorization': 'Bearer ' + getToken() },
+                data: { xn: xn, xq: xq },
+                success: function(data) {
+                    const $select = $('#courseSelect');
+                    $select.html('<option value="">请选择课程</option>');
+                    if (data.code === 0 && data.data.length > 0) {
+                        data.data.forEach(function(course) {
+                            $select.append(`<option value="${course.kcdm}">${course.kcmc} (${course.kcdm})</option>`);
+                        });
+                    } else {
+                        $select.append('<option value="">暂无课程</option>');
+                    }
+                }
+            });
+        }
+
+        function loadCourseDetail() {
+            const kcdm = $('#courseSelect').val();
+            const xn = $('#courseXn').val();
+            const xq = $('#courseXq').val();
+
+            if (!kcdm) {
+                swal('请先选择课程', '', 'warning');
+                return;
+            }
+
+            $.ajax({
+                url: `api/course/detail/${kcdm}?xn=${xn}&xq=${xq}`,
+                method: 'GET',
+                success: function(data) {
+                    if (data.code === 0) {
+                        fillCourseForm(data.data);
+                        $('#courseForm').show();
+                    } else {
+                        swal('错误', data.message, 'error');
+                    }
+                },
+                error: function() {
+                    swal('错误', '加载课程信息失败', 'error');
+                }
+            });
+        }
+
+        function fillCourseForm(course) {
+            $('#kcjj').val(course.kcjj || '');
+            $('#zjap').val(course.zjap || '');
+            $('#xxyq').val(course.xxyq || '');
+            $('#zyyq').val(course.zyyq || '');
+            $('#yxzy').val(course.yxzy || '');
+            $('#kczy').val(course.kczy || '');
+            $('#xlzc').val(course.xlzc || '');
+        }
+
+        function saveMyInfo() {
+            const data = {
+                yjfx: $('#yjfx').val(),
+                skkc: $('#skkc').val(),
+                bgsj: $('#bgsj').val(),
+                bgdd: $('#bgdd').val(),
+                lxdh: $('#lxdh').val(),
+                email: $('#email').val(),
+                grjj: $('#grjj').val()
+            };
+
+            $.ajax({
+                url: 'api/teacher/my/info',
+                method: 'PUT',
+                headers: { 
+                    'Authorization': 'Bearer ' + getToken(),
+                    'Content-Type': 'application/json'
+                },
+                data: JSON.stringify(data),
+                success: function(res) {
+                    if (res.code === 0) {
+                        swal('成功', '个人信息保存成功', 'success');
+                    } else {
+                        swal('错误', res.message, 'error');
+                    }
+                },
+                error: function() {
+                    swal('错误', '保存失败', 'error');
+                }
+            });
+        }
+
+        function saveCourseInfo() {
+            const kcdm = $('#courseSelect').val();
+            const xn = $('#courseXn').val();
+            const xq = $('#courseXq').val();
+
+            if (!kcdm) {
+                swal('请先选择课程', '', 'warning');
+                return;
+            }
+
+            const data = {
+                kcjj: $('#kcjj').val(),
+                zjap: $('#zjap').val(),
+                xxyq: $('#xxyq').val(),
+                zyyq: $('#zyyq').val(),
+                yxzy: $('#yxzy').val(),
+                kczy: $('#kczy').val(),
+                xlzc: $('#xlzc').val(),
+                xn: xn,
+                xq: xq
+            };
+
+            $.ajax({
+                url: 'api/course/' + kcdm,
+                method: 'PUT',
+                headers: { 
+                    'Authorization': 'Bearer ' + getToken(),
+                    'Content-Type': 'application/json'
+                },
+                data: JSON.stringify(data),
+                success: function(res) {
+                    if (res.code === 0) {
+                        swal('成功', '课程信息保存成功', 'success');
+                    } else {
+                        swal('错误', res.message, 'error');
+                    }
+                },
+                error: function() {
+                    swal('错误', '保存失败', 'error');
+                }
+            });
+        }
+
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = 'teacher_login.html';
+        }
+    </script>
+</body>
+</html>

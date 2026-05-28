@@ -203,7 +203,7 @@
 
             <div class="helper-links">
                 <p>已有账号? <a href="teacher_login.html">立即登录</a></p>
-                <p><a href="index.html">返回学生登录</a></p>
+                <p><a href="nav.html">返回导航页</a></p>
             </div>
         </form>
     </div>
@@ -329,7 +329,7 @@
                             text: '您的教师账号已创建，请登录',
                             type: 'success',
                             confirmButtonColor: '#5bc0de'
-                        }, function() {
+                        }).then(function() {
                             window.location.href = 'teacher_login.html';
                         });
                     } else {

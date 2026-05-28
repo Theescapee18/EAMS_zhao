@@ -87,7 +87,14 @@ function onListening() {
     ? 'pipe ' + addr
     : 'port ' + addr.port;
   debug('Listening on ' + bind);
-  console.log('服务器已启动，访问地址: http://localhost:' + addr.port);
-  console.log('教师注册页面: http://localhost:' + addr.port + '/teacher_register.html');
-  console.log('教师登录页面: http://localhost:' + addr.port + '/teacher_login.html');
+  console.log('========================================');
+  console.log('  教务管理系统已启动！');
+  console.log('========================================');
+  console.log('');
+  console.log('  首页（导航页）: http://localhost:' + addr.port);
+  console.log('  学生登录页面: http://localhost:' + addr.port + '/index.html');
+  console.log('  教师登录页面: http://localhost:' + addr.port + '/teacher_login.html');
+  console.log('  教师注册页面: http://localhost:' + addr.port + '/teacher_register.html');
+  console.log('');
+  console.log('========================================');
 }

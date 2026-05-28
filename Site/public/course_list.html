@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome/css/font-awesome.css">
+    <script src="js/jquery-3.1.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/sweetalert.min.js"></script>
+    <title>课程列表 - 教务管理系统</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .navbar {
+            background-color: #5bc0de;
+            border-color: #46b8da;
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: bold;
+        }
+
+        .navbar-nav > li > a {
+            color: #fff !important;
+        }
+
+        .page-header {
+            background-color: #5bc0de;
+            color: white;
+            padding: 40px 0;
+            margin: 0 0 30px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        .page-header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .course-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .course-card h3 {
+            color: #5bc0de;
+            margin: 0 0 10px 0;
+            font-size: 20px;
+        }
+
+        .course-card .course-code {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .course-card .course-teacher {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .course-card .course-teacher i {
+            color: #5bc0de;
+            margin-right: 5px;
+        }
+
+        .course-card .course-term {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .course-card .btn-view {
+            background-color: #5bc0de;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 20px;
+            transition: opacity 0.3s;
+        }
+
+        .course-card .btn-view:hover {
+            background-color: #31b0d5;
+            color: white;
+        }
+
+        .search-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .search-box select, .search-box input {
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+        }
+
+        .search-box select:focus, .search-box input:focus {
+            border-color: #5bc0de;
+            box-shadow: none;
+        }
+
+        .btn-search {
+            background-color: #5bc0de;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 20px;
+        }
+
+        .btn-search:hover {
+            background-color: #31b0d5;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="nav.html">
+                    <i class="fa fa-graduation-cap"></i> 教务管理系统
+                </a>
+            </div>
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li class="active"><a href="course_list.html"><i class="fa fa-book"></i> 课程列表</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="fa fa-book"></i> 课程列表</h1>
+            <p>浏览所有课程，了解课程详情、教学安排和学习资源</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="search-box">
+            <div class="row">
+                <div class="col-md-3">
+                    <select class="form-control" id="xnSelect">
+                        <option value="">选择学年</option>
+                        <option value="2024-2025">2024-2025学年</option>
+                        <option value="2025-2026">2025-2026学年</option>
+                        <option value="2026-2027">2026-2027学年</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control" id="xqSelect">
+                        <option value="">选择学期</option>
+                        <option value="1">第一学期</option>
+                        <option value="2">第二学期</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" id="searchInput" placeholder="搜索课程名称或课程代码...">
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-search btn-block" onclick="loadCourseList()">
+                        <i class="fa fa-search"></i> 搜索
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="courseList">
+            <div class="text-center" style="padding: 40px;">
+                <i class="fa fa-spinner fa-spin fa-2x" style="color: #5bc0de;"></i>
+                <p style="margin-top: 15px; color: #999;">正在加载课程列表...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allCourses = [];
+
+        $(document).ready(function() {
+            loadCourseList();
+
+            $('#searchInput').on('input', function() {
+                filterCourses();
+            });
+        });
+
+        function loadCourseList() {
+            const xn = $('#xnSelect').val();
+            const xq = $('#xqSelect').val();
+            
+            $.ajax({
+                url: 'api/course/list',
+                method: 'GET',
+                data: { xn: xn, xq: xq },
+                success: function(data) {
+                    if (data.code === 0) {
+                        allCourses = data.data;
+                        displayCourses(allCourses);
+                    } else {
+                        $('#courseList').html('<div class="empty-state"><i class="fa fa-exclamation-circle"></i><p>加载失败：' + data.message + '</p></div>');
+                    }
+                },
+                error: function() {
+                    $('#courseList').html('<div class="empty-state"><i class="fa fa-exclamation-circle"></i><p>加载课程列表失败，请刷新重试</p></div>');
+                }
+            });
+        }
+
+        function displayCourses(courses) {
+            if (courses.length === 0) {
+                $('#courseList').html('<div class="empty-state"><i class="fa fa-inbox"></i><p>暂无课程信息</p></div>');
+                return;
+            }
+
+            let html = '<div class="row">';
+            courses.forEach(function(course) {
+                var teacherNames = formatTeacherNames(course.jsxm);
+                html += `
+                    <div class="col-md-4 col-sm-6">
+                        <div class="course-card" onclick="viewCourse('${course.kcdm}')">
+                            <h3>${course.kcmc}</h3>
+                            <div class="course-code">
+                                <i class="fa fa-code"></i> ${course.kcdm}
+                            </div>
+                            <div class="course-term">
+                                <i class="fa fa-calendar"></i> ${course.xn || '未设置'} ${formatXq(course.xq)}
+                            </div>
+                            <div class="course-teacher">
+                                <i class="fa fa-user"></i> ${teacherNames}
+                            </div>
+                            <button class="btn btn-view">
+                                <i class="fa fa-eye"></i> 查看详情
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            $('#courseList').html(html);
+        }
+
+        function formatTeacherNames(names) {
+            if (!names) return '暂无教师信息';
+            var nameArray = names.split(',');
+            if (nameArray.length === 1) return names;
+            var formatted = [];
+            nameArray.forEach(function(name) {
+                name = name.trim();
+                if (name) formatted.push(name);
+            });
+            return formatted.join('、');
+        }
+
+        function formatXq(xq) {
+            if (!xq) return '';
+            return xq === '1' ? '第一学期' : '第二学期';
+        }
+
+        function filterCourses() {
+            const keyword = $('#searchInput').val().toLowerCase();
+            const filtered = allCourses.filter(function(course) {
+                return course.kcmc.toLowerCase().includes(keyword) || 
+                       course.kcdm.toLowerCase().includes(keyword);
+            });
+            displayCourses(filtered);
+        }
+
+        function viewCourse(kcdm) {
+            const xn = $('#xnSelect').val();
+            const xq = $('#xqSelect').val();
+            let url = 'course_detail.html?kcdm=' + kcdm;
+            if (xn) url += '&xn=' + xn;
+            if (xq) url += '&xq=' + xq;
+            window.location.href = url;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome/css/font-awesome.css">
+    <script src="js/jquery-3.1.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/sweetalert.min.js"></script>
+    <title>日程管理 - 教务管理系统</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .navbar {
+            background-color: #5bc0de;
+            border-color: #46b8da;
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: bold;
+        }
+
+        .navbar-nav > li > a {
+            color: #fff !important;
+        }
+
+        .page-header {
+            background-color: #5bc0de;
+            color: white;
+            padding: 30px 0;
+            margin: 0 0 30px 0;
+        }
+
+        .page-header h2 {
+            margin: 0;
+        }
+
+        .schedule-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .schedule-card h3 {
+            color: #5bc0de;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .schedule-card h3 i {
+            margin-right: 10px;
+        }
+
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #5bc0de;
+        }
+
+        .schedule-item .date {
+            width: 100px;
+            font-weight: bold;
+            color: #5bc0de;
+        }
+
+        .schedule-item .time {
+            width: 80px;
+            color: #666;
+        }
+
+        .schedule-item .content {
+            flex: 1;
+            padding: 0 15px;
+        }
+
+        .schedule-item .type {
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+
+        .type-jw { background-color: #e3f2fd; color: #1976d2; }
+        .type-kt { background-color: #f3e5f5; color: #7b1fa2; }
+        .type-hy { background-color: #e8f5e9; color: #388e3c; }
+        .type-qt { background-color: #fff3e0; color: #f57c00; }
+
+        .schedule-item .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-action {
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-edit {
+            background-color: #5bc0de;
+            color: white;
+        }
+
+        .btn-delete {
+            background-color: #d9534f;
+            color: white;
+        }
+
+        .btn-add {
+            background-color: #5bc0de;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .btn-add:hover {
+            background-color: #31b0d5;
+            color: white;
+        }
+
+        .btn-search {
+            background-color: #5bc0de;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+        }
+
+        .btn-search:hover {
+            background-color: #31b0d5;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        .form-group label {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .modal-header {
+            background-color: #5bc0de;
+            color: white;
+        }
+
+        .modal-header .close {
+            color: white;
+            opacity: 0.8;
+        }
+
+        .btn-save {
+            background-color: #5bc0de;
+            color: white;
+            border: none;
+        }
+
+        .btn-save:hover {
+            background-color: #31b0d5;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="teacher_dashboard.html">
+                    <i class="fa fa-graduation-cap"></i> 教务管理系统
+                </a>
+            </div>
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="teacher_dashboard.html"><i class="fa fa-home"></i> 工作台</a></li>
+                    <li><a href="teacher_edit.html"><i class="fa fa-edit"></i> 信息编辑</a></li>
+                    <li><a href="#" onclick="logout()"><i class="fa fa-sign-out"></i> 退出</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h2><i class="fa fa-calendar"></i> 日程管理</h2>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="schedule-card">
+            <div class="clearfix">
+                <h3 class="pull-left"><i class="fa fa-list"></i> 我的日程</h3>
+                <button class="btn btn-add pull-right" onclick="showAddModal()">
+                    <i class="fa fa-plus"></i> 添加日程
+                </button>
+            </div>
+
+            <div class="row" style="margin-bottom: 20px;">
+                <div class="col-md-3">
+                    <select class="form-control" id="xnSelect">
+                        <option value="">选择学年</option>
+                        <option value="2024-2025">2024-2025学年</option>
+                        <option value="2025-2026">2025-2026学年</option>
+                        <option value="2026-2027">2026-2027学年</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-control" id="xqSelect">
+                        <option value="">选择学期</option>
+                        <option value="1">第一学期</option>
+                        <option value="2">第二学期</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-search" onclick="loadSchedules()">
+                        <i class="fa fa-search"></i> 筛选
+                    </button>
+                </div>
+            </div>
+
+            <div id="scheduleList">
+                <div class="text-center" style="padding: 40px;">
+                    <i class="fa fa-spinner fa-spin fa-2x" style="color: #5bc0de;"></i>
+                    <p style="margin-top: 15px; color: #999;">正在加载日程...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="scheduleModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                    <h4 class="modal-title" id="modalTitle"><i class="fa fa-calendar-plus-o"></i> 添加日程</h4>
+                </div>
+                <div class="modal-body">
+                    <form id="scheduleForm">
+                        <input type="hidden" id="rcid">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>学年</label>
+                                    <select class="form-control" id="xn" required>
+                                        <option value="">请选择学年</option>
+                                        <option value="2024-2025">2024-2025学年</option>
+                                        <option value="2025-2026">2025-2026学年</option>
+                                        <option value="2026-2027">2026-2027学年</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>学期</label>
+                                    <select class="form-control" id="xq" required>
+                                        <option value="">请选择学期</option>
+                                        <option value="1">第一学期</option>
+                                        <option value="2">第二学期</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>日期</label>
+                                    <input type="date" class="form-control" id="rq" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>时间</label>
+                                    <input type="text" class="form-control" id="sj" placeholder="例如：14:00-16:00">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>日程内容</label>
+                            <textarea class="form-control" id="nr" rows="3" placeholder="请输入日程内容..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>日程类型</label>
+                            <select class="form-control" id="lx">
+                                <option value="教务">教务</option>
+                                <option value="课堂">课堂</option>
+                                <option value="会议">会议</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-save" onclick="saveSchedule()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSchedules = [];
+
+        $(document).ready(function() {
+            checkLogin();
+            loadSchedules();
+        });
+
+        function checkLogin() {
+            const token = sessionStorage.getItem('teacherToken');
+            if (!token) {
+                window.location.href = 'teacher_login.html';
+            }
+        }
+
+        function getToken() {
+            return sessionStorage.getItem('teacherToken');
+        }
+
+        function loadSchedules() {
+            const xn = $('#xnSelect').val();
+            const xq = $('#xqSelect').val();
+
+            $.ajax({
+                url: 'api/teacher/schedule',
+                method: 'GET',
+                headers: { 'Authorization': 'Bearer ' + getToken() },
+                data: { xn: xn, xq: xq },
+                success: function(data) {
+                    if (data.code === 0) {
+                        currentSchedules = data.data;
+                        displaySchedules(data.data);
+                    } else {
+                        $('#scheduleList').html('<div class="empty-state"><i class="fa fa-exclamation-circle"></i><p>加载失败</p></div>');
+                    }
+                },
+                error: function() {
+                    $('#scheduleList').html('<div class="empty-state"><i class="fa fa-exclamation-circle"></i><p>加载日程失败</p></div>');
+                }
+            });
+        }
+
+        function displaySchedules(schedules) {
+            if (schedules.length === 0) {
+                $('#scheduleList').html('<div class="empty-state"><i class="fa fa-calendar-o"></i><p>暂无日程安排</p></div>');
+                return;
+            }
+
+            let html = '';
+            schedules.forEach(function(item) {
+                const typeClass = 'type-' + getTypeCode(item.lx);
+                html += `
+                    <div class="schedule-item">
+                        <div class="date">${formatDate(item.rq)}</div>
+                        <div class="time">${item.sj || '全天'}</div>
+                        <div class="content">${item.nr}</div>
+                        <span class="type ${typeClass}">${item.lx}</span>
+                        <div class="actions">
+                            <button class="btn-action btn-edit" onclick="editSchedule(${item.rcid})">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <button class="btn-action btn-delete" onclick="deleteSchedule(${item.rcid})">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            $('#scheduleList').html(html);
+        }
+
+        function getTypeCode(type) {
+            const map = { '教务': 'jw', '课堂': 'kt', '会议': 'hy', '其他': 'qt' };
+            return map[type] || 'qt';
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return `${date.getMonth() + 1}月${date.getDate()}日`;
+        }
+
+        function showAddModal() {
+            $('#modalTitle').html('<i class="fa fa-calendar-plus-o"></i> 添加日程');
+            $('#scheduleForm')[0].reset();
+            $('#rcid').val('');
+            $('#rq').val(new Date().toISOString().split('T')[0]);
+            $('#scheduleModal').modal('show');
+        }
+
+        function editSchedule(rcid) {
+            const schedule = currentSchedules.find(s => s.rcid === rcid);
+            if (!schedule) return;
+
+            $('#modalTitle').html('<i class="fa fa-edit"></i> 编辑日程');
+            $('#rcid').val(schedule.rcid);
+            $('#xn').val(schedule.xn || '');
+            $('#xq').val(schedule.xq || '');
+            $('#rq').val(schedule.rq.split('T')[0]);
+            $('#sj').val(schedule.sj || '');
+            $('#nr').val(schedule.nr);
+            $('#lx').val(schedule.lx);
+            $('#scheduleModal').modal('show');
+        }
+
+        function saveSchedule() {
+            const rcid = $('#rcid').val();
+            const xn = $('#xn').val();
+            const xq = $('#xq').val();
+
+            if (!xn || !xq) {
+                swal('错误', '请选择学年和学期', 'error');
+                return;
+            }
+
+            const data = {
+                rq: $('#rq').val(),
+                sj: $('#sj').val(),
+                nr: $('#nr').val(),
+                lx: $('#lx').val(),
+                xn: xn,
+                xq: xq
+            };
+
+            const url = rcid ? `api/teacher/schedule/${rcid}` : 'api/teacher/schedule';
+            const method = rcid ? 'PUT' : 'POST';
+
+            $.ajax({
+                url: url,
+                method: method,
+                headers: { 
+                    'Authorization': 'Bearer ' + getToken(),
+                    'Content-Type': 'application/json'
+                },
+                data: JSON.stringify(data),
+                success: function(res) {
+                    if (res.code === 0) {
+                        $('#scheduleModal').modal('hide');
+                        swal('成功', rcid ? '日程更新成功' : '日程添加成功', 'success');
+                        loadSchedules();
+                    } else {
+                        swal('错误', res.message, 'error');
+                    }
+                },
+                error: function() {
+                    swal('错误', '保存失败', 'error');
+                }
+            });
+        }
+
+        function deleteSchedule(rcid) {
+            swal({
+                title: '确认删除？',
+                text: '删除后无法恢复',
+                icon: 'warning',
+                buttons: ['取消', '确认'],
+                dangerMode: true
+            }).then(function(confirm) {
+                if (confirm) {
+                    $.ajax({
+                        url: `api/teacher/schedule/${rcid}`,
+                        method: 'DELETE',
+                        headers: { 'Authorization': 'Bearer ' + getToken() },
+                        success: function(res) {
+                            if (res.code === 0) {
+                                swal('成功', '日程删除成功', 'success');
+                                loadSchedules();
+                            } else {
+                                swal('错误', res.message, 'error');
+                            }
+                        },
+                        error: function() {
+                            swal('错误', '删除失败', 'error');
+                        }
+                    });
+                }
+            });
+        }
+
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = 'teacher_login.html';
+        }
+    </script>
+</body>
+</html>

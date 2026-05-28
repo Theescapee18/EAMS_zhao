@@ -1,0 +1,1273 @@
+{
+  "database": "jwgl",
+  "tables": [
+    {
+      "schema": "dbo",
+      "name": "DM_BM",
+      "columns": [
+        {
+          "name": "dwdm",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "dwmc",
+          "type": "varchar",
+          "length": 100,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "dwjc",
+          "type": "varchar",
+          "length": 100,
+          "nullable": true,
+          "default": null,
+          "position": 3
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_JFFS",
+      "columns": [
+        {
+          "name": "JFFSM",
+          "type": "varchar",
+          "length": 10,
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "JFFSMC",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_JXCD",
+      "columns": [
+        {
+          "name": "JSBH",
+          "type": "varchar",
+          "length": 255,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "JSMC",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "JSLBDM",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "JSLBMC",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "JSYT",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "LH",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "SZLC",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "XQDM",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "XQMC",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "ZWS",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 10
+        },
+        {
+          "name": "YXZWS",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 11
+        },
+        {
+          "name": "KSZWS",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 12
+        },
+        {
+          "name": "SFKY",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 13
+        },
+        {
+          "name": "SFKPK",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 14
+        },
+        {
+          "name": "SSYXDM",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 15
+        },
+        {
+          "name": "JSGLBM",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 16
+        },
+        {
+          "name": "JSMS",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 17
+        },
+        {
+          "name": "cdid",
+          "type": "bigint",
+          "length": null,
+          "nullable": false,
+          "default": null,
+          "position": 18
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_JXL",
+      "columns": [
+        {
+          "name": "JZWID",
+          "type": "varchar",
+          "length": 255,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "JZWMC",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_KCDL",
+      "columns": [
+        {
+          "name": "KCDL",
+          "type": "varchar",
+          "length": 50,
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "KCDLID",
+          "type": "int",
+          "length": null,
+          "nullable": false,
+          "default": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_KCLB",
+      "columns": [
+        {
+          "name": "KCLB",
+          "type": "varchar",
+          "length": 50,
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "KCLBID",
+          "type": "int",
+          "length": null,
+          "nullable": false,
+          "default": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_KCSX",
+      "columns": [
+        {
+          "name": "KCSX",
+          "type": "varchar",
+          "length": 50,
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "KCSXID",
+          "type": "int",
+          "length": null,
+          "nullable": false,
+          "default": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_KCXZ",
+      "columns": [
+        {
+          "name": "KCXZ",
+          "type": "varchar",
+          "length": 100,
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "KCXZID",
+          "type": "bigint",
+          "length": null,
+          "nullable": false,
+          "default": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_KNDJ",
+      "columns": [
+        {
+          "name": "DJM",
+          "type": "varchar",
+          "length": 10,
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "DJMC",
+          "type": "varchar",
+          "length": 50,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_PXLB",
+      "columns": [
+        {
+          "name": "PXLBDM",
+          "type": "varchar",
+          "length": 10,
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "PXLBMC",
+          "type": "varchar",
+          "length": 50,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_PYCC",
+      "columns": [
+        {
+          "name": "CCDM",
+          "type": "varchar",
+          "length": 8,
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "CCMC",
+          "type": "varchar",
+          "length": 50,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_SFXM",
+      "columns": [
+        {
+          "name": "XMM",
+          "type": "varchar",
+          "length": 10,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "SFXMMC",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_XJZT",
+      "columns": [
+        {
+          "name": "XJZTDM",
+          "type": "varchar",
+          "length": 10,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "XJZTMC",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "sid",
+          "type": "int",
+          "length": null,
+          "nullable": false,
+          "default": null,
+          "position": 3
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_XKML",
+      "columns": [
+        {
+          "name": "XKMLDM",
+          "type": "varchar",
+          "length": 20,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "XKML",
+          "type": "varchar",
+          "length": 50,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_XQ",
+      "columns": [
+        {
+          "name": "XQDM",
+          "type": "varchar",
+          "length": 10,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "XQMC",
+          "type": "varchar",
+          "length": 50,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DM_ZZLB",
+      "columns": [
+        {
+          "name": "ZZLBDM",
+          "type": "varchar",
+          "length": 10,
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "ZZLBMC",
+          "type": "varchar",
+          "length": 50,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "sid",
+          "type": "int",
+          "length": null,
+          "nullable": false,
+          "default": null,
+          "position": 3
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "JW_BJXX",
+      "columns": [
+        {
+          "name": "BJDM",
+          "type": "varchar",
+          "length": 20,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "BJMC",
+          "type": "varchar",
+          "length": 120,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "BJJC",
+          "type": "varchar",
+          "length": 120,
+          "nullable": true,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "JBNY",
+          "type": "varchar",
+          "length": 10,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "BZRJGH",
+          "type": "varchar",
+          "length": 20,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "BZXH",
+          "type": "varchar",
+          "length": 20,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "FDYH",
+          "type": "varchar",
+          "length": 20,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "BJRS",
+          "type": "int",
+          "length": null,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "DWDM",
+          "type": "varchar",
+          "length": 10,
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "ZYDM",
+          "type": "varchar",
+          "length": 20,
+          "nullable": true,
+          "default": null,
+          "position": 10
+        },
+        {
+          "name": "NJ",
+          "type": "int",
+          "length": null,
+          "nullable": true,
+          "default": null,
+          "position": 11
+        },
+        {
+          "name": "XZ",
+          "type": "int",
+          "length": null,
+          "nullable": true,
+          "default": null,
+          "position": 12
+        },
+        {
+          "name": "BYNF",
+          "type": "int",
+          "length": null,
+          "nullable": true,
+          "default": null,
+          "position": 13
+        },
+        {
+          "name": "XQDM",
+          "type": "varchar",
+          "length": 10,
+          "nullable": true,
+          "default": null,
+          "position": 14
+        },
+        {
+          "name": "XQMC",
+          "type": "varchar",
+          "length": 20,
+          "nullable": true,
+          "default": null,
+          "position": 15
+        },
+        {
+          "name": "bjid",
+          "type": "bigint",
+          "length": null,
+          "nullable": false,
+          "default": null,
+          "position": 16
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "JW_KB",
+      "columns": [
+        {
+          "name": "kkdm",
+          "type": "varchar",
+          "length": 30,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "kcdm",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "kcmc",
+          "type": "varchar",
+          "length": 120,
+          "nullable": true,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "skjsdm",
+          "type": "varchar",
+          "length": 250,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "skjsxm",
+          "type": "varchar",
+          "length": 250,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "sjdd",
+          "type": "varchar",
+          "length": 800,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "xn",
+          "type": "int",
+          "length": null,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "xq",
+          "type": "int",
+          "length": null,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "xf",
+          "type": "decimal",
+          "length": null,
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "kcxzmc",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 10
+        },
+        {
+          "name": "kkdwdm",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 11
+        },
+        {
+          "name": "kkdwmc",
+          "type": "varchar",
+          "length": 100,
+          "nullable": true,
+          "default": null,
+          "position": 12
+        },
+        {
+          "name": "kbid",
+          "type": "bigint",
+          "length": null,
+          "nullable": false,
+          "default": null,
+          "position": 13
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "JW_KCXX",
+      "columns": [
+        {
+          "name": "KCDM",
+          "type": "varchar",
+          "length": 20,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "KCMC",
+          "type": "varchar",
+          "length": 120,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "KCYWMC",
+          "type": "varchar",
+          "length": 150,
+          "nullable": true,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "KKDWMC",
+          "type": "varchar",
+          "length": 300,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "XF",
+          "type": "varchar",
+          "length": 5,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "ZXS",
+          "type": "varchar",
+          "length": 5,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "ZHOUXS",
+          "type": "varchar",
+          "length": 5,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "KCXZ",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "KCLB",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "KCSX",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 10
+        },
+        {
+          "name": "QYZT",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 11
+        },
+        {
+          "name": "KCDL",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 12
+        },
+        {
+          "name": "SZKCFL",
+          "type": "varchar",
+          "length": 50,
+          "nullable": true,
+          "default": null,
+          "position": 13
+        },
+        {
+          "name": "SFFXKC",
+          "type": "varchar",
+          "length": 6,
+          "nullable": true,
+          "default": null,
+          "position": 14
+        },
+        {
+          "name": "SFTYKC",
+          "type": "varchar",
+          "length": 6,
+          "nullable": true,
+          "default": null,
+          "position": 15
+        },
+        {
+          "name": "SFXWKC",
+          "type": "varchar",
+          "length": 6,
+          "nullable": true,
+          "default": null,
+          "position": 16
+        },
+        {
+          "name": "SFSXWKC",
+          "type": "varchar",
+          "length": 6,
+          "nullable": true,
+          "default": null,
+          "position": 17
+        },
+        {
+          "name": "SKFS",
+          "type": "varchar",
+          "length": 20,
+          "nullable": true,
+          "default": null,
+          "position": 18
+        },
+        {
+          "name": "LLXS",
+          "type": "varchar",
+          "length": 20,
+          "nullable": true,
+          "default": null,
+          "position": 19
+        },
+        {
+          "name": "SYXS",
+          "type": "varchar",
+          "length": 20,
+          "nullable": true,
+          "default": null,
+          "position": 20
+        },
+        {
+          "name": "SJXS",
+          "type": "varchar",
+          "length": 20,
+          "nullable": true,
+          "default": null,
+          "position": 21
+        },
+        {
+          "name": "KCFZR",
+          "type": "varchar",
+          "length": 20,
+          "nullable": true,
+          "default": null,
+          "position": 22
+        },
+        {
+          "name": "FZRDW",
+          "type": "varchar",
+          "length": 20,
+          "nullable": true,
+          "default": null,
+          "position": 23
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "JW_XSKB",
+      "columns": [
+        {
+          "name": "xh",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "xm",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "kkdm",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "xn",
+          "type": "int",
+          "length": null,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "xq",
+          "type": "int",
+          "length": null,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "sid",
+          "type": "bigint",
+          "length": null,
+          "nullable": false,
+          "default": null,
+          "position": 6
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "JW_XSXX",
+      "columns": [
+        {
+          "name": "xh",
+          "type": "varchar",
+          "length": 30,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "xm",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "pwd",
+          "type": "varchar",
+          "length": 50,
+          "nullable": true,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "bjdm",
+          "type": "varchar",
+          "length": 30,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        }
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "JW_ZYXX",
+      "columns": [
+        {
+          "name": "ZYDM",
+          "type": "varchar",
+          "length": 255,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "ZYMC",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "ZYJC",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "ENG_ZYMC",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "XYDM",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "XYMC",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "XZ",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "CCDM",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "CCMC",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "XKMLM",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 10
+        },
+        {
+          "name": "XKMLMC",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 11
+        },
+        {
+          "name": "BZKZYM",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 12
+        },
+        {
+          "name": "YJSZYM",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 13
+        },
+        {
+          "name": "JLNY",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 14
+        },
+        {
+          "name": "QSXQ",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 15
+        },
+        {
+          "name": "SFKY",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 16
+        },
+        {
+          "name": "ZYLX",
+          "type": "varchar",
+          "length": 255,
+          "nullable": true,
+          "default": null,
+          "position": 17
+        },
+        {
+          "name": "id",
+          "type": "bigint",
+          "length": null,
+          "nullable": false,
+          "default": null,
+          "position": 18
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "schema": "dbo",
+      "name": "V_JW_XSKB",
+      "columns": [
+        {
+          "name": "xh",
+          "type": "varchar",
+          "length": 30
+        },
+        {
+          "name": "xm",
+          "type": "varchar",
+          "length": 30
+        },
+        {
+          "name": "kkdm",
+          "type": "varchar",
+          "length": 30
+        },
+        {
+          "name": "xn",
+          "type": "int",
+          "length": null
+        },
+        {
+          "name": "xq",
+          "type": "int",
+          "length": null
+        },
+        {
+          "name": "sid",
+          "type": "bigint",
+          "length": null
+        },
+        {
+          "name": "kcdm",
+          "type": "varchar",
+          "length": 30
+        },
+        {
+          "name": "kcmc",
+          "type": "varchar",
+          "length": 120
+        },
+        {
+          "name": "skjsdm",
+          "type": "varchar",
+          "length": 250
+        },
+        {
+          "name": "skjsxm",
+          "type": "varchar",
+          "length": 250
+        },
+        {
+          "name": "sjdd",
+          "type": "varchar",
+          "length": 800
+        },
+        {
+          "name": "xf",
+          "type": "decimal",
+          "length": null
+        },
+        {
+          "name": "kcxzmc",
+          "type": "varchar",
+          "length": 30
+        },
+        {
+          "name": "kkdwdm",
+          "type": "varchar",
+          "length": 30
+        },
+        {
+          "name": "kkdwmc",
+          "type": "varchar",
+          "length": 100
+        },
+        {
+          "name": "kbid",
+          "type": "bigint",
+          "length": null
+        }
+      ]
+    }
+  ]
+}

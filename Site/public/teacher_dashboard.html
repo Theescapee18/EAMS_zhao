@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome/css/font-awesome.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/jquery-3.1.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/sweetalert.min.js"></script>
+    <title>教师工作台 - 教务管理系统</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .navbar {
+            background-color: #5bc0de;
+            border-color: #46b8da;
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: bold;
+        }
+
+        .navbar-nav > li > a {
+            color: #fff !important;
+        }
+
+        .navbar-nav > li > a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .container {
+            margin-top: 30px;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .welcome-card h2 {
+            margin: 0 0 10px 0;
+        }
+
+        .welcome-card p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        .info-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .info-card h3 {
+            color: #5bc0de;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .info-card .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-card .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-card .info-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .info-card .info-value {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .quick-actions {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .quick-actions h3 {
+            color: #5bc0de;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+            border: 2px solid #5bc0de;
+            border-radius: 5px;
+            color: #5bc0de;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background-color: #5bc0de;
+            color: white;
+            text-decoration: none;
+        }
+
+        .action-btn i {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="#">
+                    <i class="fa fa-graduation-cap"></i> 教务管理系统
+                </a>
+            </div>
+
+            <div class="navbar-collapse collapse" id="navbar">
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="#" id="welcomeMsg"><i class="fa fa-user"></i> 欢迎</a></li>
+                    <li><a href="#" onclick="logout()"><i class="fa fa-sign-out"></i> 退出登录</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-card">
+            <h2><i class="fa fa-smile-o"></i> 欢迎回来，<span id="teacherName"></span>老师！</h2>
+            <p><i class="fa fa-calendar"></i> 今天是 <span id="currentDate"></span></p>
+            <p><i class="fa fa-building"></i> 所属单位：<span id="teacherDept"></span></p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="info-card">
+                    <h3><i class="fa fa-info-circle"></i> 教师信息</h3>
+                    <div class="info-item">
+                        <span class="info-label">教师代码</span>
+                        <span class="info-value" id="infoCode"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">教师姓名</span>
+                        <span class="info-value" id="infoName"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">所属单位</span>
+                        <span class="info-value" id="infoDept"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">登录时间</span>
+                        <span class="info-value" id="loginTime"></span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fa fa-book"></i> 我的课程</h3>
+                    <div id="courseList">
+                        <p class="text-muted">加载中...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="quick-actions">
+                    <h3><i class="fa fa-bolt"></i> 快捷操作</h3>
+                    <a href="#" class="action-btn">
+                        <i class="fa fa-list"></i> 查看课表
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fa fa-users"></i> 查看选课学生
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fa fa-edit"></i> 成绩管理
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fa fa-calendar-check-o"></i> 考勤管理
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fa fa-cog"></i> 个人设置
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            checkLogin();
+            loadTeacherInfo();
+            loadCourses();
+        });
+
+        function checkLogin() {
+            const token = sessionStorage.getItem('teacherToken');
+            if (!token) {
+                swal('提示', '请先登录', 'warning', function() {
+                    window.location.href = 'teacher_login.html';
+                });
+            }
+        }
+
+        function loadTeacherInfo() {
+            const name = sessionStorage.getItem('teacherName');
+            const code = sessionStorage.getItem('teacherCode');
+            const dept = sessionStorage.getItem('teacherDept');
+
+            $('#teacherName').text(name);
+            $('#teacherDept').text(dept || '未设置');
+            $('#welcomeMsg').html(`<i class="fa fa-user"></i> ${name}老师`);
+            $('#infoName').text(name);
+            $('#infoCode').text(code);
+            $('#infoDept').text(dept || '未设置');
+
+            const now = new Date();
+            $('#currentDate').text(now.toLocaleDateString('zh-CN', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                weekday: 'long'
+            }));
+            $('#loginTime').text(now.toLocaleTimeString('zh-CN'));
+        }
+
+        function loadCourses() {
+            const token = sessionStorage.getItem('teacherToken');
+            const teacherCode = sessionStorage.getItem('teacherCode');
+
+            $.ajax({
+                url: 'api/kb',
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                },
+                data: {
+                    xm: teacherCode,
+                    limit: 100
+                },
+                success: function(data) {
+                    if (data.rows && data.rows.length > 0) {
+                        let html = '';
+                        data.rows.forEach(function(course) {
+                            html += `
+                                <div class="info-item">
+                                    <span class="info-label">${course.kcmc}</span>
+                                    <span class="info-value">${course.sjdd}</span>
+                                </div>
+                            `;
+                        });
+                        $('#courseList').html(html);
+                    } else {
+                        $('#courseList').html('<p class="text-muted">暂无课程信息</p>');
+                    }
+                },
+                error: function() {
+                    $('#courseList').html('<p class="text-danger">加载课程信息失败</p>');
+                }
+            });
+        }
+
+        function logout() {
+            swal({
+                title: '确认退出',
+                text: '确定要退出登录吗？',
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#5bc0de',
+                cancelButtonColor: '#d33',
+                confirmButtonText: '确定',
+                cancelButtonText: '取消'
+            }, function() {
+                sessionStorage.clear();
+                window.location.href = 'teacher_login.html';
+            });
+        }
+    </script>
+</body>
+</html>

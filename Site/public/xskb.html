@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <!-- Bootstrap -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/font-awesome/css/font-awesome.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/jquery-3.1.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/handlebars.min-v4.7.6.js"></script>
+    <script src="js/comm.js"></script>
+    <title>学生课表</title>
+</head>
+<body>
+    <div id="nav-container"></div>
+
+    <div class="container" id="list">
+    </div>
+
+    <script type="text/template" id="temp">
+        <h2>我的课表</h2>
+        <p id="userinfo"></p>
+        <div class="row">
+        {{#each this}}
+            <div class="col-sm-6 col-md-4">
+                <div class="thumbnail" style="min-height:190px;">
+                    <div class="caption">
+                        <h3>{{kcmc}}</h3>
+                        <p>
+                            <span class="label label-success">{{kcxzmc}}</span>
+                            {{xf}}学分
+                            <span>{{skjsxm}}</span>
+                        </p>
+                        <p>{{{sjdd}}}</p>
+                    </div>
+                </div>
+            </div>
+        {{/each}}
+        </div>
+    </script>
+    <script>
+        GetData("api/xskb",{},(ret)=>{
+                //console.log(ret);
+                $.each(ret.data,(i,o)=>{  //将时间地点中的;替换为 <br>
+                    o.sjdd=o.sjdd.replace(/;/g,"<br>");
+                })
+                //渲染模板, public/js/comm.js中定义的函数                
+                setTemp("#list","#temp",ret.data);
+                $("#userinfo").html(`学号：${ret.userid}　　姓名：${ret.username}`)
+            });
+
+        $(document).ready(function() {
+            //加载主菜单
+            $("#nav-container").load("nav.html",function(){ setActiveMenuItem();});
+        });
+    </script>
+</body>
+</html> 

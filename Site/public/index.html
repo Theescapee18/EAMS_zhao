@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <!-- Bootstrap -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/font-awesome/css/font-awesome.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/bootstrap-table.min.css">
+    <script src="js/jquery-3.1.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/handlebars.min-v4.7.6.js"></script>
+    <script src="js/comm.js"></script>
+    <title>教务管理系统</title>
+        <style>
+        /* 全局样式重置与背景设置 */
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-image: url('https://picsum.photos/1920/1080?grayscale'); /* 使用占位背景图 */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 登录卡片容器样式 */
+        .login-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+            max-width: 450px;
+            width: 100%;
+            margin: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 顶部装饰条 */
+        .login-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #337ab7, #5bc0de);
+        }
+
+        /* 标题样式 */
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            color: #333;
+            font-weight: bold;
+            margin-top: 0;
+        }
+
+        .login-header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* 表单控件优化 */
+        .form-control {
+            height: 45px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            box-shadow: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #337ab7;
+            box-shadow: 0 0 8px rgba(51, 122, 183, 0.3);
+        }
+
+        /* 输入框图标定位 */
+        .input-group-addon {
+            background-color: #fff;
+            border-right: none;
+            border-radius: 5px 0 0 5px;
+            color: #999;
+        }
+        
+        .input-group .form-control {
+            border-left: none;
+            border-radius: 0 5px 5px 0;
+        }
+
+        /* 登录按钮样式 */
+        .btn-login {
+            width: 100%;
+            height: 45px;
+            background-color: #337ab7;
+            border-color: #2e6da4;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-login:hover, .btn-login:focus {
+            background-color: #286090;
+            border-color: #204d74;
+        }
+
+        /* 辅助链接样式 */
+        .helper-links {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .helper-links a {
+            color: #777;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .helper-links a:hover {
+            color: #337ab7;
+            text-decoration: underline;
+        }
+
+        /* 错误提示动画 */
+        .shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+        
+
+        <div class="login-container" id="loginBox">
+        <div><center>
+            <h1>Mini 教务管理系统</h1>
+            </center>
+        </div>       
+        <br>     
+        <div class="login-header">
+            <h2>欢迎登录</h2>
+            <p>请输入您的账号和密码以继续</p>
+        </div>
+
+        <form id="loginForm" role="form">
+            <!-- 用户名输入 -->
+            <div class="form-group">
+                <label for="userid" class="sr-only">用户名</label>
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                    <input type="text" class="form-control" id="userid" placeholder="学号" required>
+                </div>
+            </div>
+
+            <!-- 密码输入 -->
+            <div class="form-group">
+                <label for="password" class="sr-only">密码</label>
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-lock"></i></span>
+                    <input type="password" class="form-control" id="password" placeholder="请输入密码" required>
+                </div>
+            </div>
+
+            <!-- 记住我与验证码行 (可选) -->
+            <div class="row" style="margin-bottom: 20px;">
+                <div class="col-xs-6">
+                    <div class="checkbox" style="margin-top: 0;">
+                        <label>
+                            <input type="checkbox" id="rememberMe"> 记住我
+                        </label>
+                    </div>
+                </div>
+                <div class="col-xs-6 text-right">
+                    <a href="#" style="font-size: 13px; color: #337ab7;">忘记密码?</a>
+                </div>
+            </div>
+
+            <!-- 登录按钮 -->
+            <button type="submit" class="btn btn-primary btn-login" id="loginBtn">
+                登 录
+            </button>
+            
+            <!-- 加载状态提示 (默认隐藏) -->
+            <div id="loadingMsg" class="text-center" style="display:none; margin-top:15px; color:#666;">
+                <i class="fa fa-spinner fa-spin"></i> 登录中...
+            </div>
+
+            <!-- 错误提示区域 -->
+            <div id="errorAlert" class="alert alert-danger" style="display:none; margin-top: 15px; padding: 10px; font-size: 13px;">
+                <i class="fa fa-exclamation-circle"></i> <span id="errorMsg">用户名或密码错误</span>
+            </div>
+        </form>
+
+        <div class="helper-links">
+            <p>还没有账号? <a href="#">立即注册</a></p>
+        </div>
+    </div>
+
+
+      <script>
+        $(document).ready(function() {
+            $('#loginForm').on('submit', function(e) {
+                e.preventDefault(); // 阻止表单默认提交
+                
+                var userid = $('#userid').val().trim();
+                var password = $('#password').val().trim();
+                var $loginBtn = $('#loginBtn');
+                var $loadingMsg = $('#loadingMsg');
+                var $errorAlert = $('#errorAlert');
+                var $loginBox = $('#loginBox');
+
+                // 重置错误状态
+                $errorAlert.hide();
+                $loginBox.removeClass('shake');
+
+                // 简单前端验证
+                if (!userid || !password) {
+                    showError('请填写完整的用户名和密码');
+                    return;
+                }
+
+                // 模拟登录请求过程
+                $loginBtn.prop('disabled', true).text('处理中...');
+                $loadingMsg.show();
+
+                fetch('api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ userid, password })
+                    })
+                    .then(response => response.json())
+                    .then(data =>{ 
+                        console.log(data)
+                        if( data.code==0){
+                            // 登录成功
+                            sessionStorage.setItem('token', data.token);
+
+                            $loginBtn.addClass('btn-success').removeClass('btn-primary').text('登录成功');
+                            $loadingMsg.html('<i class="fa fa-check-circle" style="color:green"></i> 跳转中...');
+                            
+                            // 实际项目中这里会跳转页面
+                            setTimeout(function(){
+                                // 登录成功！即将跳转到首页...
+                                window.location.href = 'kb.html'; 
+                            }, 1000);
+                        }else{
+                            // 登录失败
+                            $loginBtn.prop('disabled', false).text('登 录');
+                            $loadingMsg.hide();
+                            showError('用户名或密码错误!');
+                            
+                            // 添加抖动动画效果
+                            $loginBox.addClass('shake');
+                            setTimeout(function(){
+                                $loginBox.removeClass('shake');
+                            }, 500);
+                        }
+                    })
+                    .catch(error => { 
+                        console.error('Error:', error)
+
+                    });
+            });
+
+            function showError(msg) {
+                $('#errorMsg').text(msg);
+                $('#errorAlert').fadeIn();
+            }
+            
+            // 输入时隐藏错误提示
+            $('#userid, #password').on('input', function() {
+                $('#errorAlert').fadeOut();
+            });
+        });
+    </script>
+    
+</body>
+</html>

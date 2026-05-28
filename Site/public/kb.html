@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <!-- Bootstrap -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/font-awesome/css/font-awesome.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/bootstrap-table.min.css">
+    <script src="js/jquery-3.1.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/handlebars.min-v4.7.6.js"></script>
+    <script src="js/comm.js"></script>
+    <title>全校课表</title>
+</head>
+<body>
+    <script src="js/bootstrap-table.min.js"></script>
+    <script src="js/bootstrap-table-zh-CN.js"></script>
+
+    <div id="nav-container"></div>
+
+    <div class="col-md-12">
+        <!-- 查询面板 -->
+        <div class="search-panel">
+            <form id="searchForm" class="form-inline">
+                <div class="form-group" style="margin-left: 0px;">
+                    <label style="font-weight:normal;">教师：</label>
+                    <input class="form-control" id="xm" size="11" placeholder="姓名或代码">
+                </div>
+                <div class="form-group" style="margin-left: 15px;">
+                    <label style="font-weight:normal;">课程名称：</label>
+                    <input type="text" class="form-control" id="kcmc" placeholder="">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="refreshTable()" style="margin-left: 15px;">
+                    <i class="glyphicon glyphicon-search"></i>
+                </button>
+            </form>
+        </div>
+        
+        <div id="toolbar">
+            <button class="btn btn-sm btn-success" id="btnAdd">新增</button>
+            <button class="btn btn-default" onclick="exportExcel()">导出</button>
+        </div>
+
+        <!-- 列表视图 -->
+        <div id="listView">
+            <table id="scheduleTable"></table>
+        </div>
+    </div>
+
+    <!-- 新增 、 编辑共用的模态框 -->
+    <div class="modal fade" tabindex="-1" role="dialog" id="editModal">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form id="editForm" class="form-horizontal">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">新增</h4>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="kbid" name="kbid">
+                        <div class="form-group">
+                            <label for="kkdm" class="col-sm-2 control-label">开课代码*</label>
+                            <div class="col-sm-10">
+                            <input type="text" class="form-control" id="kkdm" name="kkdm" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="kcmc" class="col-sm-2 control-label">课程名称*</label>
+                            <div class="col-sm-10">
+                            <input type="text" class="form-control" id="kcmc" name="kcmc" placeholder="课程名称" required>
+                            </div>
+                        </div>                        
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">关闭</button>
+                        <button type="submit" class="btn btn-primary">保存</button>
+                    </div>
+                </form>
+            </div><!-- /.modal-content -->
+        </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+
+ 
+    <script>
+        $(function() {
+            //加载主菜单
+            $("#nav-container").load("nav.html",function(){ setActiveMenuItem();});
+
+            initTable();
+        });
+
+        //点击新增按钮时
+        $("#btnAdd").click(()=>{
+            $('#editModal .modal-title').text('新增');
+            $('#editForm')[0] //新增时，将表单清空
+            $("#editModal").modal("show");
+        })
+
+          //点击编辑时弹窗
+        function editSchedule(row) {
+            $('#editModal .modal-title').text('编辑');
+            $("#editModal #kbid").val(row.kbid);
+            $("#editModal #kkdm").val(row.kkdm);
+            $("#editModal #kcmc").val(row.kcmc);
+            $("#editModal").modal("show");
+        }
+
+        //表单提交时
+        $("#editForm").submit(()=>{
+            var data = $("#editForm").serializeObject(); //表单填写内容提取为对象
+            const kbid = $("#editForm #kbid").val();//取当前记录的编号
+            if( kbid=="") 
+            {//新增
+                $.ajax({
+                    url: `/api/kb`,
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(data),
+                    success: (ret) => {
+                        if( ret.code!=0){ alert(ret.message); return false;}
+                        $("#editModal").modal("hide"); 
+                        refreshTable(); 
+                    }
+                });                
+            }else{//修改
+                $.ajax({
+                    url: `/api/kb/${data.kbid}`,
+                    method: 'PUT',
+                    contentType: 'application/json',
+                    data: JSON.stringify(data),
+                    success: (ret) => {
+                        if( ret.code!=0){ alert(ret.message); return false;}
+                        $("#editModal").modal("hide");
+                         refreshTable(); 
+                    }
+                });                
+            }
+            return false;  //取消常规表单提交
+        })
+        
+        // 删除
+        function deleteSchedule(kbid) {
+            if (!confirm('确定删除？')) return;
+            $.ajax({
+                url: `/api/kb/${kbid}`,
+                method: 'DELETE',
+                    success: (ret) => {
+                        if( ret.code!=0){ alert(ret.message); return false;}
+                        $("#editModal").hide(); refreshTable(); 
+                    }
+            });
+        }
+
+        // 导出Excel
+        function exportExcel() {
+            const xm = $('#xm').val();
+            const kcmc = $('#kcmc').val();
+            // 拼接参数，按当前搜索条件导出
+            window.open(`/api/kb/export?xm=${xm}&kcmc=${kcmc}`);
+        }
+
+        // 初始化 Bootstrap-Table
+        function initTable() {
+            $('#scheduleTable').bootstrapTable({
+                toolbar: '#toolbar',
+                url: 'api/kb',
+                method: 'GET',
+                contentType: 'application/x-www-form-urlencoded',
+                dataType: 'json',
+                pagination: true,
+                sidePagination: 'server',
+                pageSize: 10,
+                pageList: [10, 25, 50 , 100],
+                showRefresh: true,
+                showColumns: true,  
+                striped: true,
+                sortName: 'kcmc',
+                sortOrder: 'asc',
+                queryParams: function(params) {
+                    return {
+                        offset: params.offset,
+                        limit: params.limit,
+                        sort: params.sort,
+                        order: params.order,
+                        //检索条件
+                        xm: $('#xm').val() || null,
+                        kcmc: $('#kcmc').val() || null
+                    };
+                },
+                columns: [
+                    { field: 'xn', title: '学年' ,visible:false},
+                    { field: 'xq', title: '学期' ,visible:false},
+                    { field: 'kkdm', title: '开课代码' },
+                    { field: 'kcdm', title: '课程代码' },
+                    { field: 'kcmc', title: '课程名称' },
+                    { field: 'skjsdm', title: '教师代码',visible:false },
+                    { field: 'skjsxm', title: '教师姓名' },
+                    { field: 'sjdd', title: '时间地点' },
+                    { field: 'xf', title: '学分' },
+                    { field: 'kcxzmc', title: '课程性质' },
+                    { field: 'kkdwdm', title: '开课单位号' ,visible:false},
+                    { field: 'kkdwmc', title: '开课单位' },
+                    { 
+                        field: 'kbid', visible:true,
+                        title: '操作', 
+                        width: 100,
+                        formatter: function(value,row) {
+                            return `<button class="btn btn-xs btn-info" onclick="editSchedule(${JSON.stringify(row).replace(/"/g, '&quot;')})">编辑</button>
+                                    <button class="btn btn-xs btn-danger" onclick="deleteSchedule(${value})">删除</button>`;
+                        }
+                    }
+                ]
+            });
+        }
+
+        // 刷新表格
+        function refreshTable() {
+            $('#scheduleTable').bootstrapTable('refresh');
+        }
+    </script>
+</body>
+</html>

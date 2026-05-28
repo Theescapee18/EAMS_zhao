@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome/css/font-awesome.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/jquery-3.1.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/bootstrapValidator.js"></script>
+    <script src="js/sweetalert.min.js"></script>
+    <title>教师注册 - 教务管理系统</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-image: url('https://picsum.photos/1920/1080?grayscale');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .register-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+            margin: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #5bc0de, #337ab7);
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .register-header h2 {
+            color: #333;
+            font-weight: bold;
+            margin-top: 0;
+        }
+
+        .register-header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .form-control {
+            height: 45px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            box-shadow: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #5bc0de;
+            box-shadow: 0 0 8px rgba(91, 192, 222, 0.3);
+        }
+
+        .input-group-addon {
+            background-color: #fff;
+            border-right: none;
+            border-radius: 5px 0 0 5px;
+            color: #999;
+        }
+
+        .input-group .form-control {
+            border-left: none;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .btn-register {
+            width: 100%;
+            height: 45px;
+            background-color: #5bc0de;
+            border-color: #46b8da;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-register:hover, .btn-register:focus {
+            background-color: #31b0d5;
+            border-color: #269abc;
+        }
+
+        .helper-links {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .helper-links a {
+            color: #777;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .helper-links a:hover {
+            color: #5bc0de;
+            text-decoration: underline;
+        }
+
+        .teacher-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .teacher-info.show {
+            display: block;
+        }
+
+        .teacher-info h4 {
+            margin: 0 0 10px 0;
+            color: #5bc0de;
+        }
+
+        .teacher-info p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .register-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-header">
+            <h2>教师注册</h2>
+            <p>请选择您的姓名并输入教师代码完成注册</p>
+        </div>
+
+        <form id="registerForm" role="form">
+            <div class="form-group">
+                <label for="teacherSelect">选择教师姓名</label>
+                <select class="form-control" id="teacherSelect" required>
+                    <option value="">请选择教师姓名</option>
+                </select>
+            </div>
+
+            <div class="teacher-info" id="teacherInfo">
+                <h4><i class="fa fa-user"></i> 教师信息确认</h4>
+                <p><strong>姓名:</strong> <span id="infoName"></span></p>
+                <p><strong>教师代码:</strong> <span id="infoCode"></span></p>
+                <p><strong>所属单位:</strong> <span id="infoDept"></span></p>
+            </div>
+
+            <div class="form-group">
+                <label for="jsdm">教师代码</label>
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-id-card"></i></span>
+                    <input type="text" class="form-control" id="jsdm" placeholder="请输入教师代码" required>
+                </div>
+                <small class="text-muted">请输入与所选教师匹配的教师代码</small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">设置密码</label>
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-lock"></i></span>
+                    <input type="password" class="form-control" id="password" placeholder="请输入密码（至少6位）" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">确认密码</label>
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-lock"></i></span>
+                    <input type="password" class="form-control" id="confirmPassword" placeholder="请再次输入密码" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-register" id="registerBtn">
+                注 册
+            </button>
+
+            <div class="helper-links">
+                <p>已有账号? <a href="teacher_login.html">立即登录</a></p>
+                <p><a href="index.html">返回学生登录</a></p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            loadTeacherList();
+
+            $('#teacherSelect').on('change', function() {
+                const jsdm = $(this).val();
+                if (jsdm) {
+                    verifyTeacherCode(jsdm);
+                } else {
+                    $('#teacherInfo').removeClass('show');
+                    $('#jsdm').val('');
+                }
+            });
+
+            $('#registerForm').on('submit', function(e) {
+                e.preventDefault();
+                handleRegister();
+            });
+        });
+
+        function loadTeacherList() {
+            $.ajax({
+                url: 'api/teacher/list',
+                method: 'GET',
+                success: function(data) {
+                    if (data.code === 0) {
+                        const teachers = data.data;
+                        const $select = $('#teacherSelect');
+                        
+                        teachers.forEach(function(teacher) {
+                            $select.append(`<option value="${teacher.jsdm}">${teacher.jsxm}</option>`);
+                        });
+                    } else {
+                        swal('错误', data.message, 'error');
+                    }
+                },
+                error: function() {
+                    swal('错误', '加载教师列表失败', 'error');
+                }
+            });
+        }
+
+        function verifyTeacherCode(jsdm) {
+            $.ajax({
+                url: `api/teacher/verify/${jsdm}`,
+                method: 'GET',
+                success: function(data) {
+                    if (data.code === 0) {
+                        const teacher = data.data;
+                        $('#infoName').text(teacher.jsxm);
+                        $('#infoCode').text(teacher.jsdm);
+                        $('#infoDept').text(teacher.dwmc || '未设置');
+                        $('#teacherInfo').addClass('show');
+                        $('#jsdm').val('');
+                    } else if (data.code === 2) {
+                        swal('提示', '该教师已注册账号，请直接登录', 'info');
+                        $('#teacherInfo').removeClass('show');
+                        $('#teacherSelect').val('');
+                    } else {
+                        swal('错误', data.message, 'error');
+                        $('#teacherInfo').removeClass('show');
+                    }
+                },
+                error: function() {
+                    swal('错误', '验证教师代码失败', 'error');
+                    $('#teacherInfo').removeClass('show');
+                }
+            });
+        }
+
+        function handleRegister() {
+            const jsdm = $('#teacherSelect').val();
+            const inputCode = $('#jsdm').val().trim();
+            const password = $('#password').val();
+            const confirmPassword = $('#confirmPassword').val();
+
+            if (!jsdm) {
+                swal('提示', '请选择教师姓名', 'warning');
+                return;
+            }
+
+            if (!inputCode) {
+                swal('提示', '请输入教师代码', 'warning');
+                return;
+            }
+
+            if (inputCode !== jsdm) {
+                swal('错误', '教师代码与所选教师不匹配', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                swal('提示', '密码长度至少6位', 'warning');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                swal('错误', '两次密码输入不一致', 'error');
+                return;
+            }
+
+            const $btn = $('#registerBtn');
+            $btn.prop('disabled', true).text('注册中...');
+
+            $.ajax({
+                url: 'api/teacher/register',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    jsdm: jsdm,
+                    jsxm: $('#infoName').text(),
+                    password: password,
+                    confirmPassword: confirmPassword
+                }),
+                success: function(data) {
+                    if (data.code === 0) {
+                        swal({
+                            title: '注册成功!',
+                            text: '您的教师账号已创建，请登录',
+                            type: 'success',
+                            confirmButtonColor: '#5bc0de'
+                        }, function() {
+                            window.location.href = 'teacher_login.html';
+                        });
+                    } else {
+                        swal('错误', data.message, 'error');
+                        $btn.prop('disabled', false).text('注 册');
+                    }
+                },
+                error: function() {
+                    swal('错误', '注册失败，请重试', 'error');
+                    $btn.prop('disabled', false).text('注 册');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
